@@ -1,0 +1,29 @@
+{
+  "name": "formal-verification-for-client-engineers",
+  "version": "0.1.0",
+  "description": "Companion code for Formal verification for client engineers: invariants, property-based tests, model checking and drift gates on a search-autocomplete race condition.",
+  "scripts": {
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "spec": "quint run spec/autocomplete.qnt --backend=typescript --invariant=settledResultsMatchInput --max-steps=12 --max-samples=5000",
+    "spec:bug": "quint run spec/autocomplete.qnt --backend=typescript --step=stepBuggy --invariant=settledResultsMatchInput --max-steps=12 --max-samples=5000",
+    "mutation": "stryker run",
+    "ci": "npm run typecheck && npm test && npm run spec && npm run mutation"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@informalsystems/quint": "^0.35.0",
+    "@stryker-mutator/core": "^10.2.0",
+    "@stryker-mutator/vitest-runner": "^10.2.0",
+    "@xstate/graph": "^3.0.4",
+    "fast-check": "^4.11.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7",
+    "xstate": "^5.33.5"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

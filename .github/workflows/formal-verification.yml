@@ -1,0 +1,32 @@
+name: formal-verification
+
+on:
+  pull_request:
+    paths: ['formal-verification/**', '.github/workflows/formal-verification.yml']
+  push:
+    branches: [main]
+    paths: ['formal-verification/**', '.github/workflows/formal-verification.yml']
+
+defaults:
+  run:
+    working-directory: formal-verification
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: formal-verification/package-lock.json
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit, property, model-check, path and conformance tests
+        run: npm test
+      - name: Quint model satisfies its invariant
+        run: npm run spec
+      - name: Mutation testing gate (fails below 80%)
+        run: npm run mutation

@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build and test output
+dist/
+coverage/
+reports/
+.stryker-tmp/
+
+# Logs and editor/OS files
+*.log
+.DS_Store
+.idea/
+.vscode/
+
+# Local environment
+.env
+.env.*
