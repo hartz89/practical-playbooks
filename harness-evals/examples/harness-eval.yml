@@ -1,0 +1,30 @@
+# Example workflow for the repository under test (not this one).
+# Runs the harness eval when a PR that changes harness files gets the
+# "run-harness-eval" label, so the cost is opt-in. Run it on a runner you
+# treat as a sandbox, with network access limited to the model API.
+name: harness-eval
+
+on:
+  pull_request:
+    types: [labeled]
+    paths: ['CLAUDE.md', '.claude/**', '.mcp.json']
+
+jobs:
+  eval:
+    if: github.event.label.name == 'run-harness-eval'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Run the eval
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          git clone --depth 1 https://github.com/hartz89/practical-playbooks /tmp/pp
+          cd /tmp/pp/harness-evals && npm ci
+          npx tsx src/cli.ts run --config "$GITHUB_WORKSPACE/eval/eval.config.json"
+          npx tsx src/cli.ts report --results results.jsonl --baseline A --variant B > "$GITHUB_STEP_SUMMARY"

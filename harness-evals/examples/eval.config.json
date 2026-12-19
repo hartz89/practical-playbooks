@@ -1,0 +1,15 @@
+{
+  "repo": "../my-repo",
+  "tasksDir": "tasks",
+  "setups": {
+    "A": { "remove": ["CLAUDE.md"] },
+    "B": {}
+  },
+  "trials": 5,
+  "model": "sonnet",
+  "testCommand": "npm ci --silent && npm test",
+  "checks": ["npm run lint", "npm run typecheck"],
+  "maxTurns": 60,
+  "maxBudgetUsd": 3,
+  "resultsFile": "results.jsonl"
+}
