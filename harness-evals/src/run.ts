@@ -7,6 +7,16 @@ import { rng } from './fakeAgent';
 import type { Agent } from './agent';
 import type { EvalConfig, Task, TrialResult } from './types';
 
+/** Fisher–Yates shuffle, so every setup order is equally likely. */
+function shuffle<T>(xs: T[], random: () => number): T[] {
+  const out = [...xs];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
 export function loadTasks(tasksDir: string): Task[] {
   return readdirSync(tasksDir)
     .filter((d) => existsSync(join(tasksDir, d, 'task.json')))
@@ -26,7 +36,7 @@ export function runEval(config: EvalConfig, agent: Agent, opts: { seed?: number;
 
   for (let trial = 1; trial <= config.trials; trial++) {
     for (const task of tasks) {
-      const order = [...setups].sort(() => random() - 0.5);
+      const order = shuffle(setups, random);
       for (const setup of order) {
         const dir = mkdtempSync(join(tmpdir(), 'trial-'));
         let result: TrialResult;

@@ -2,6 +2,8 @@
 # Runs the harness eval when a PR that changes harness files gets the
 # "run-harness-eval" label, so the cost is opt-in. Run it on a runner you
 # treat as a sandbox, with network access limited to the model API.
+# Paths in eval/eval.config.json are relative to that file, so "repo": ".."
+# points at the checked-out repository.
 name: harness-eval
 
 on:
@@ -27,4 +29,4 @@ jobs:
           git clone --depth 1 https://github.com/hartz89/practical-playbooks /tmp/pp
           cd /tmp/pp/harness-evals && npm ci
           npx tsx src/cli.ts run --config "$GITHUB_WORKSPACE/eval/eval.config.json"
-          npx tsx src/cli.ts report --results results.jsonl --baseline A --variant B > "$GITHUB_STEP_SUMMARY"
+          npx tsx src/cli.ts report --results "$GITHUB_WORKSPACE/eval/results.jsonl" --baseline A --variant B > "$GITHUB_STEP_SUMMARY"
