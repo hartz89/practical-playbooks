@@ -4,3 +4,5 @@
 /formal-verification/src/autocomplete/invariants.ts  @hartz89
 /formal-verification/spec/                           @hartz89
 /formal-verification/stryker.config.json             @hartz89
+/harness-evals/src/grade.ts                          @hartz89
+/harness-evals/src/stats.ts                          @hartz89

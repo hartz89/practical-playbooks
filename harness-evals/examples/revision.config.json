@@ -1,0 +1,11 @@
+{
+  "repo": "../my-repo",
+  "tasksDir": "tasks",
+  "setups": {
+    "current": {},
+    "rewrite": { "replace": { "CLAUDE.md": "variants/CLAUDE.rewrite.md" } }
+  },
+  "trials": 5,
+  "testCommand": "npm ci --silent && npm test",
+  "resultsFile": "results-rewrite.jsonl"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "harness-evals",
+  "version": "0.1.0",
+  "description": "Companion code for Evals for your repo harness: harvest tasks from merged PRs, run trials in history-free snapshots, grade first attempts, compare setups.",
+  "directories": {
+    "example": "examples",
+    "test": "test"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "demo": "tsx src/cli.ts demo",
+    "harvest": "tsx src/cli.ts harvest",
+    "eval": "tsx src/cli.ts run",
+    "report": "tsx src/cli.ts report"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

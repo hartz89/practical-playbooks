@@ -7,6 +7,7 @@ Hands-on guides to engineering practices I'm exploring, each with working code y
 | Topic | Explainer | Code |
 | --- | --- | --- |
 | Formal verification for client engineers | [Interactive explainer](https://claude.ai/artifact/DX5wT2EjWA83ksyFZV8b5g) | [`formal-verification/`](formal-verification/) |
+| Evals for your repo harness | [Explainer](https://claude.ai/artifact/JbDSA5KCGCurBjL59zc5nk) | [`harness-evals/`](harness-evals/) |
 
 ## Questions and feedback
 
